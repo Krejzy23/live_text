@@ -16,7 +16,7 @@ import {
   FloatingThreads,
   liveblocksConfig,
   LiveblocksPlugin,
-  useEditorStatus,
+  useIsEditorReady,
 } from "@liveblocks/react-lexical";
 import Loader from "../Loader";
 
@@ -40,7 +40,7 @@ export function Editor({
   roomId: string;
   currentUserType: UserType;
 }) {
-  const status = useEditorStatus();
+  const isEditorReady = useIsEditorReady();
   const { threads } = useThreads();
 
   const initialConfig = liveblocksConfig({
@@ -63,7 +63,7 @@ export function Editor({
         </div>
 
         <div className="editor-wrapper flex flex-col items-center justify-start">
-          {status === "not-loaded" || status === "loading" ? (
+          {!isEditorReady ? (
             <Loader />
           ) : (
             <div className="editor-inner h-[1100px] relative mb-5 w-full max-w-[800px] shadow-md p-5 lg:mb-10">
